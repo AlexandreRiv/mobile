@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/api_constants.dart';
 import 'card_list_screen.dart';
+import 'sets_list_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -38,19 +39,33 @@ class HomeScreen extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
+                      builder: (context) => const SetsListScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.list_alt),
+                label: const Text('Voir toutes les extensions'),
+                style: ElevatedButton.styleFrom(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  textStyle: const TextStyle(fontSize: 16),
+                ),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
                       builder: (context) => CardListScreen(
                         setId: ApiConstants.defaultSetId,
                       ),
                     ),
                   );
                 },
-                icon: const Icon(Icons.search),
+                icon: const Icon(Icons.star),
                 label: Text(
-                    'Voir les cartes de l\'extension ${ApiConstants.defaultSetId}'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  textStyle: const TextStyle(fontSize: 16),
-                ),
+                    'Accès rapide : ${ApiConstants.defaultSetId}'),
               ),
             ],
           ),
