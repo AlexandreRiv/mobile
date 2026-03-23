@@ -22,7 +22,7 @@ class CardItemWidget extends StatelessWidget {
             Expanded(
               child: card.image != null
                   ? CachedNetworkImage(
-                      imageUrl: card.image!,
+                      imageUrl: card.getImageUrl(quality: 'high', extension: 'webp'),
                       fit: BoxFit.contain, // Maintain aspect ratio for card
                       placeholder: (context, url) =>
                           const Center(child: CircularProgressIndicator()),

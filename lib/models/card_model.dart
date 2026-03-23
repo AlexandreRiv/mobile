@@ -2,6 +2,13 @@ class CardModel {
   final String id;
   final String name;
   final String? image;
+  String? get imageUrl => image;
+
+  String getImageUrl({String quality = 'high', String extension = 'webp'}) {
+    if (image == null) return '';
+    return '$image/$quality.$extension';
+  }
+
   final int? hp;
   final String? rarity;
   final List<String>? types;
@@ -50,7 +57,7 @@ class CardModel {
     return CardModel(
       id: json['id'] as String,
       name: json['name'] as String,
-      image: rawImage != null ? '${rawImage.toString()}/high.png' : null,
+      image: rawImage?.toString(),
       hp: rawHp is int ? rawHp : int.tryParse(rawHp?.toString() ?? ''),
       rarity: json['rarity'] as String?,
       types: (json['types'] as List<dynamic>?)
@@ -152,4 +159,3 @@ class CardWeakness {
     );
   }
 }
-
