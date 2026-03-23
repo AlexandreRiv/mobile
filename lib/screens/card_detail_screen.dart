@@ -37,6 +37,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 
   String _formatPrice(CardPrice price) {
     final symbol = price.unit == 'EUR' ? '€' : (price.unit ?? '');
+    if (price.average == null) return 'N/A';
     return '${price.average!.toStringAsFixed(2)} $symbol'.trim();
   }
 
@@ -74,37 +75,37 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _CardHero(card: card),
+                    _CardHero(
+                      card: card,
+                    ),
                     const SizedBox(height: 16),
                     _DetailSection(
                       title: 'Informations',
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                      child: Column(
                         children: [
                           if (card.setName != null)
-                            _InfoChip(
-                              icon: Icons.collections_bookmark,
-                              label: 'Série',
-                              value: card.setName!,
+                            ListTile(
+                              leading: const Icon(Icons.collections_bookmark),
+                              title: const Text('Série'),
+                              subtitle: Text(card.setName!),
                             ),
                           if (card.rarity != null)
-                            _InfoChip(
-                              icon: Icons.star,
-                              label: 'Rareté',
-                              value: card.rarity!,
-                            ),
-                          if (card.price?.average != null)
-                            _InfoChip(
-                              icon: Icons.euro,
-                              label: 'Prix moyen',
-                              value: _formatPrice(card.price!),
+                            ListTile(
+                              leading: const Icon(Icons.star),
+                              title: const Text('Rareté'),
+                              subtitle: Text(card.rarity!),
                             ),
                           if (card.illustrator != null)
-                            _InfoChip(
-                              icon: Icons.brush,
-                              label: 'Illustrateur',
-                              value: card.illustrator!,
+                            ListTile(
+                              leading: const Icon(Icons.brush),
+                              title: const Text('Illustrateur'),
+                              subtitle: Text(card.illustrator!),
+                            ),
+                          if (card.price != null)
+                            ListTile(
+                              leading: const Icon(Icons.euro),
+                              title: const Text('Prix moyen'),
+                              subtitle: Text(_formatPrice(card.price!)),
                             ),
                         ],
                       ),
@@ -123,10 +124,15 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 class _CardHero extends StatelessWidget {
   final CardModel card;
 
-  const _CardHero({required this.card});
+  const _CardHero({
+    required this.card,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final imageUrl =
+        card.getImageUrl(quality: 'high', extension: 'webp');
+
     return Card(
       elevation: 2,
       child: Padding(
@@ -136,12 +142,12 @@ class _CardHero extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () {
-                if (card.image != null) {
+                if (imageUrl.isNotEmpty) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) =>
-                          _FullScreenImageView(imageUrl: card.image!),
+                          _FullScreenImageView(imageUrl: imageUrl),
                     ),
                   );
                 }
@@ -153,11 +159,11 @@ class _CardHero extends StatelessWidget {
                   color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: card.image != null && card.image!.isNotEmpty
+                child: imageUrl.isNotEmpty
                     ? Hero(
                         tag: card.id,
                         child: CachedNetworkImage(
-                          imageUrl: card.image!,
+                          imageUrl: imageUrl,
                           fit: BoxFit.contain,
                           placeholder: (context, url) =>
                               const Center(child: CircularProgressIndicator()),
@@ -206,26 +212,6 @@ class _DetailSection extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _InfoChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-
-  const _InfoChip({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Chip(
-      avatar: Icon(icon, size: 18),
-      label: Text('$label : $value'),
     );
   }
 }
