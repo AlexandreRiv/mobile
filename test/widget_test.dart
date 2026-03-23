@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:pokecardex/app.dart';
+import 'package:pokecardex/providers/cards_provider.dart';
+import 'package:pokecardex/providers/sets_provider.dart';
 import 'package:pokecardex/providers/theme_provider.dart';
 
 void main() {
@@ -17,6 +19,8 @@ void main() {
       MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => ThemeProvider()),
+          ChangeNotifierProvider(create: (_) => SetsProvider()),
+          ChangeNotifierProvider(create: (_) => CardsProvider()),
         ],
         child: const App(),
       ),
