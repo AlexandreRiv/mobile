@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../models/card_model.dart';
@@ -20,18 +21,18 @@ class CardItemWidget extends StatelessWidget {
           children: [
             Expanded(
               child: card.image != null
-                  ? Image.network(
-                      card.image!,
+                  ? CachedNetworkImage(
+                      imageUrl: card.image!,
                       fit: BoxFit.contain, // Maintain aspect ratio for card
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) return child;
-                        return const Center(child: CircularProgressIndicator());
-                      },
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Center(child: Icon(Icons.broken_image, size: 40));
+                      placeholder: (context, url) =>
+                          const Center(child: CircularProgressIndicator()),
+                      errorWidget: (context, url, error) {
+                        return const Center(
+                            child: Icon(Icons.broken_image, size: 40));
                       },
                     )
-                  : const Center(child: Icon(Icons.image_not_supported, size: 40)),
+                  : const Center(
+                      child: Icon(Icons.image_not_supported, size: 40)),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),

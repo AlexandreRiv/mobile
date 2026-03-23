@@ -9,13 +9,17 @@ class CardsProvider extends ChangeNotifier {
   CardsStatus _status = CardsStatus.initial;
   List<CardModel> _cards = [];
   String? _errorMessage;
+  String? _currentSetId;
 
   CardsStatus get status => _status;
   List<CardModel> get cards => _cards;
   String? get errorMessage => _errorMessage;
+  String? get currentSetId => _currentSetId;
 
   Future<void> loadCards(String setId) async {
+    _currentSetId = setId;
     _status = CardsStatus.loading;
+    _cards = [];
     _errorMessage = null;
     notifyListeners();
 

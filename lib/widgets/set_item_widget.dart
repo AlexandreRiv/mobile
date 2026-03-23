@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../models/set_model.dart';
@@ -21,14 +22,12 @@ class SetItemWidget extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: set.logo != null && set.logo!.isNotEmpty
-                    ? Image.network(
-                        set.logo!,
+                    ? CachedNetworkImage(
+                        imageUrl: set.logo!,
                         fit: BoxFit.contain,
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return const Center(child: CircularProgressIndicator());
-                        },
-                        errorBuilder: (context, error, stackTrace) {
+                        placeholder: (context, url) =>
+                            const Center(child: CircularProgressIndicator()),
+                        errorWidget: (context, url, error) {
                           return const Center(
                               child: Icon(Icons.broken_image, size: 40));
                         },
@@ -63,4 +62,3 @@ class SetItemWidget extends StatelessWidget {
     );
   }
 }
-

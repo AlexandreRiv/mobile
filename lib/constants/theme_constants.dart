@@ -4,8 +4,8 @@ class AppTheme {
   AppTheme._();
 
   // --- Couleurs ---
-  static const Color primaryColor = Color(0xFFCC0000); // rouge Pokémon
-  static const Color accentColor = Color(0xFFFFCB05);  // jaune Pokémon
+  static const Color primaryColor = Color(0xFFCC0000);
+  static const Color accentColor = Color(0xFFFFCB05);
 
   // --- Thème clair ---
   static final ThemeData lightTheme = ThemeData(
